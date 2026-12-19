@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/devopsparth/demo-api:v1.0.0
+          image: ghcr.io/purushottam-borase/demo-api:0d4b4ae0c4c48cc48cbf0932cbbaabb110cd0759
           ports: [{ containerPort: 8080 }]
           readinessProbe:
             httpGet: { path: /healthz, port: 8080 }
