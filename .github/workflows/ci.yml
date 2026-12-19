@@ -1,0 +1,31 @@
+name: ci
+on: { push: { branches: [main] } }
+permissions:
+  contents: write   # needed for the GitOps tag-bump commit
+  packages: write   # needed to push to ghcr.io
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t ghcr.io/purushottam-borase/demo-api:${{ github.sha }} .
+      - name: Scan image (Trivy)
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: ghcr.io/purushottam-borase/demo-api:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push image
+        run: docker push ghcr.io/purushottam-borase/demo-api:${{ github.sha }}
+      - name: Bump image tag in manifests (GitOps)
+        run: |
+          sed -i "s|image: .*|image: ghcr.io/purushottam-borase/demo-api:${{ github.sha }}|" k8s/deployment.yaml
+          git config user.name "ci-bot"; git config user.email "ci@purushottam-borase.dev"
+          git commit -am "ci: bump demo-api to ${{ github.sha }}" && git push
