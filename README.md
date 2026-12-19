@@ -31,4 +31,4 @@ kubectl apply -f argocd/application.yaml
   (golden signals) and auto-rolls-back on burn-rate breach
 - This pattern took deployments from hours to minutes in my production work while holding 99.9% uptime
 
-— Purushottam Borase · github.com/devopsparth
+— Purushottam Borase · github.com/purushottam-borase
