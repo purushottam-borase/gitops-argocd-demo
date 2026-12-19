@@ -1,5 +1,7 @@
 # GitOps with ArgoCD — demo platform
 
+![ci](https://github.com/purushottam-borase/gitops-argocd-demo/actions/workflows/ci.yml/badge.svg)
+
 GitOps delivery the way I run it in production: **Git is the source of truth**, ArgoCD reconciles
 the cluster to it, and CI only builds images + bumps tags. Includes a canary-friendly rollout shape
 and the GitHub Actions pipeline that feeds it.
